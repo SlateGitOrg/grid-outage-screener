@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grid-outage-screener"
+version = "0.1.0"
+description = "N-1 contingency screening with a message-passing GNN trained on AC power flow, tuned for zero missed overloads."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "grid-outage-screener contributors" }]
+keywords = ["power-systems", "contingency-analysis", "graph-neural-networks", "pytorch"]
+dependencies = ["torch>=2.2", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+grid-outage-screener = "grid_outage_screener.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grid_outage_screener"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
